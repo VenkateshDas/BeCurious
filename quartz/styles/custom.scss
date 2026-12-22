@@ -1,3 +1,146 @@
 @use "./base.scss";
 
-// put your custom CSS here!
+// Swiss-editorial alignment with venkateshdas.github.io portfolio
+:root {
+  --surface: #ffffff;
+  --soft: #f2f2ed;
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+}
+
+:root[saved-theme="dark"] {
+  --surface: #131720;
+  --soft: #10131b;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--secondary);
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.article-title,
+.page-title {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.article-title {
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+.page-title {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  letter-spacing: -0.022em;
+}
+
+h3 {
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+// Quiet editorial links
+a {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+a.internal {
+  background-color: var(--highlight);
+  border-radius: var(--r-xs);
+  padding: 0 0.25rem;
+}
+
+// Mono metadata, breadcrumbs, tags, and code
+.content-meta,
+.breadcrumb-container,
+a.internal.tag-link {
+  font-family: var(--codeFont);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+}
+
+a.internal.tag-link {
+  background: var(--soft);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--r-xs);
+  padding: 0.2rem 0.5rem;
+  color: var(--dark);
+}
+
+a.internal.tag-link:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+// Surface cards for search, graph, code blocks, and callouts
+.search > .search-button {
+  background: var(--surface);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--r-sm);
+}
+
+.search > .search-button:hover {
+  border-color: var(--secondary);
+}
+
+.graph > .graph-outer {
+  background: var(--surface);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--r-md);
+}
+
+pre {
+  background: var(--surface) !important;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--r-sm);
+}
+
+blockquote {
+  border-left: 2px solid var(--secondary);
+  background: var(--soft);
+  padding: 0.75rem 1.1rem;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.callout {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--lightgray);
+}
+
+hr {
+  background-color: var(--lightgray);
+  height: 1px;
+}
+
+footer {
+  border-top: 1px solid var(--lightgray);
+  padding-top: 1.25rem;
+  margin-top: 3rem;
+}
